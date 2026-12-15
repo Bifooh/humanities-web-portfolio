@@ -1,0 +1,16 @@
+import { asset } from '../data/asset'
+import { tourWorks } from '../data/museumTour'
+
+export function MuseumTour() {
+  return <>
+    <div className="period-heading tour-heading"><p>05 / VIRTUAL MUSEUM</p><h1>The power of <em>light & emotion.</em></h1><span>Six paintings. Four centuries. One way to look more closely.</span></div>
+    <section className="section tour-intro" aria-labelledby="tour-title">
+      <div className="tour-intro-grid">
+        <div><p className="section-kicker">CURATOR'S TOUR</p><h2 id="tour-title">A closer look changes everything.</h2><p>From Caravaggio's sudden beam of light to Munch's blazing sky, this tour follows artists who used light and color to express faith, change, and emotion.</p></div>
+        <div className="tour-feature"><img src={asset('/images/starry-night.jpg')} alt="Vincent van Gogh’s Starry Night, with its swirling sky above a village" /><p>Vincent van Gogh, <em>The Starry Night</em> (1889). <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noreferrer">Image source ↗</a></p></div>
+      </div>
+    </section>
+    <section className="section tour-videos" aria-labelledby="tour-video-title"><div className="wide-heading"><p className="section-kicker">WATCH THE TOUR</p><h2 id="tour-video-title">Walk through the collection</h2><p>Watch both recordings in order. Each video can also be opened or downloaded from Google Drive.</p></div><div className="tour-video-grid"><div className="tour-video-card"><div className="tour-video-frame"><iframe src="https://drive.google.com/file/d/1GNTLzh37CIsw5grVwZbKDvqj7LDiExV0/preview" title="Virtual museum tour, part one" allow="autoplay; fullscreen" allowFullScreen loading="lazy" /></div><div className="tour-video-caption"><span>01 / THE TOUR</span><a href="https://drive.google.com/file/d/1GNTLzh37CIsw5grVwZbKDvqj7LDiExV0/view?usp=sharing" target="_blank" rel="noreferrer">Open or download part one ↗</a></div></div><div className="tour-video-card"><div className="tour-video-frame"><iframe src="https://drive.google.com/file/d/1gyKtqD9AkizBauppTy61_im2YhdunM6g/preview" title="Virtual museum tour, final part" allow="autoplay; fullscreen" allowFullScreen loading="lazy" /></div><div className="tour-video-caption"><span>02 / FINAL PART</span><a href="https://drive.google.com/file/d/1gyKtqD9AkizBauppTy61_im2YhdunM6g/view?usp=sharing" target="_blank" rel="noreferrer">Open or download final part ↗</a></div></div></div></section>
+    <section className="section tour-gallery" aria-labelledby="tour-gallery-title"><div className="wide-heading"><p className="section-kicker">THE SIX STOPS</p><h2 id="tour-gallery-title">Follow the light</h2><p>Each work offers a different way to make an idea visible.</p></div><div className="tour-grid">{tourWorks.map((work, index) => <article className="tour-card" key={work.title}><div className="tour-image"><img src={asset(work.image)} alt={work.alt} loading="lazy" /></div><div className="tour-card-copy"><span>0{index + 1} / {work.date}</span><h3>{work.title}</h3><p className="tour-artist">{work.artist}</p><p>{work.note}</p><a href={work.source} target="_blank" rel="noreferrer">Image: {work.credit} ↗</a></div></article>)}</div></section>
+  </>
+}
